@@ -112,8 +112,9 @@ def prompt_path(label: str, hint: str = "", required: bool = True, must_exist: b
 def prompt_stt_model() -> str:
     print()
     print("  [1/3] Listening model (Speech-to-Text / faster-whisper)")
-    print("        Paste a local model folder path (contains model.bin),")
-    print("        OR type a model name like: tiny, base, small, medium, large-v3-turbo")
+    print("        1) small           — light & fast, auto-download once (laptop / CPU)")
+    print("        2) large-v3-turbo  — best accuracy, auto-download once (GPU recommended)")
+    print("        3) Or paste your own local model folder path (contains model.bin)")
     while True:
         try:
             raw = input("  > ")
@@ -123,8 +124,19 @@ def prompt_stt_model() -> str:
 
         val = clean_path(raw)
         if not val:
-            print("  ! Paste a model folder path or type a model name (example: small).")
+            print("  ! Enter 1, 2, or paste a local model folder path.")
             continue
+
+        if val == "1":
+            return "small"
+        if val == "2":
+            return "large-v3-turbo"
+        if val == "3":
+            return prompt_path(
+                "Paste local faster-whisper model folder path:",
+                required=True,
+                must_exist=True,
+            )
 
         p = Path(val)
         if p.exists():
@@ -135,7 +147,7 @@ def prompt_stt_model() -> str:
             return val
 
         print(f"  ! Folder not found: {val}")
-        print("    Paste a valid folder path, or type a name like: small / large-v3-turbo")
+        print("    Enter 1, 2, or paste a valid model folder path.")
 
 
 def prompt_llm_model() -> str:
@@ -247,7 +259,11 @@ def run_llm_cleanup(gguf_path: str, raw_text: str) -> str:
         "You are a transcript editor. Keep the exact original language of the transcript. "
         "Fix punctuation, spelling, and obvious speech-to-text errors without inventing facts. "
         "Remove filler stutters (like 'eee', 'uh', repeated false starts) while preserving meaning. "
-        "Organize into clean readable paragraphs with short headings when the topic shifts."
+        "Format the output in Markdown with exactly two sections:\n"
+        "## Quick Summary\n"
+        "- Short bullet points covering the main ideas and key terms\n\n"
+        "## Clean Transcript\n"
+        "Readable paragraphs with short subheadings whenever the topic shifts."
     )
 
     try:
