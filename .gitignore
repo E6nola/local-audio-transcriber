@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.gguf
+*.bin
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.opus
+*.flac
+*.webm
+*_raw.txt
+*_clean.md
+.env
+*.log
+*.bak
