@@ -1,5 +1,8 @@
 # Local Audio Transcriber
 
+![local-audio-transcriber preview](assets/preview.png)
+
+
 One portable Python tool to transcribe lectures, meetings, or voice notes **100% offline** using local AI models — no cloud uploads, no API keys, no complicated setup.
 
 ```text
